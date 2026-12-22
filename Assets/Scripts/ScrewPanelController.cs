@@ -36,6 +36,8 @@ public class ScrewPanelController : MonoBehaviour
     [Header("Core References")]
     [SerializeField] private BombManager bombManager;
 
+    [SerializeField] private Module_Wires wireManager;
+
     void Start()
     {
         if (bombManager != null)
@@ -154,6 +156,8 @@ public class ScrewPanelController : MonoBehaviour
             accessPanel.transform.SetParent(null);
             SetPhysicsFrozen(accessPanel, false);
         }
+
+        wireManager.OpenWireBay();
     }
 
     private void SetPhysicsFrozen(GameObject obj, bool frozen)
